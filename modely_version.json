@@ -1,8 +1,8 @@
 {
-  "version": "1.6.1",
-  "build": 13,
+  "version": "1.6.2",
+  "build": 14,
   "notes": {
-    "ar": "GOSEE صار على موقعه الجديد goseeapp.co. التحديثات القادمة توصلك منه تلقائياً.",
-    "en": "GOSEE now lives at goseeapp.co. Future updates come from there automatically."
+    "ar": "جديد: المودل تقدر تختار «أقبل التعاون بلا مقابل» من ملفها، ويبان في صفحتها.",
+    "en": "New: models can mark «Open to unpaid collaborations» on their profile; it shows on their page."
   }
 }
