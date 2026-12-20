@@ -1,8 +1,8 @@
 {
-  "version": "1.6.2",
-  "build": 14,
+  "version": "1.6.3",
+  "build": 15,
   "notes": {
-    "ar": "جديد: المودل تقدر تختار «أقبل التعاون بلا مقابل» من ملفها، ويبان في صفحتها.",
-    "en": "New: models can mark «Open to unpaid collaborations» on their profile; it shows on their page."
+    "ar": "جديد: شاشة فتح جديدة بشعار GOSEE، وصفحة ترحيب بتصميم جديد.",
+    "en": "New: a new opening screen with the GOSEE logo, and a redesigned welcome page."
   }
 }
