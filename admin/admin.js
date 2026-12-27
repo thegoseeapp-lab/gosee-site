@@ -149,7 +149,7 @@
     const hello = hour < 12 ? "صباح الخير" : "مساء الخير";
     const d = taifNow();
     return `
-      <header class="head"><div><h1>${hello}</h1><span class="sub">${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} · الطائف</span></div>
+      <header class="head"><div><h1>${hello}</h1><span class="sub">${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</span></div>
         <div class="push"><button class="btn" data-act="refresh">تحديث</button></div></header>
       <section class="kpis" aria-label="أرقام اليوم">
         <a class="kpi" href="#/bookings/pending"><span class="label">طلبات بانتظار رد المودل</span><span class="num">${pending.length}</span><span class="hint ${soon ? "warn" : ""}">${soon ? `${soon} منها تنتهي مهلتها خلال ساعة` : "المهلة 12 ساعة"}</span></a>
