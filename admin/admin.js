@@ -345,13 +345,15 @@
   };
 
   // ── models ──────────────────────────────────────────────────────────────────────────────────────────────
+  const CITY = { riyadh: "الرياض", jeddah: "جدة", makkah: "مكة المكرمة", madinah: "المدينة المنورة", taif: "الطائف", dammam: "الدمام", khobar: "الخبر", dhahran: "الظهران", ahsa: "الأحساء", jubail: "الجبيل", abha: "أبها", khamis: "خميس مشيط", buraidah: "بريدة", unaizah: "عنيزة", hail: "حائل", tabuk: "تبوك", yanbu: "ينبع", jazan: "جازان", najran: "نجران", baha: "الباحة", arar: "عرعر", sakaka: "سكاكا" };
   const KIND = { woman: "امرأة", man: "رجل", child: "طفل" };
   function pageModels() {
     const gone = (m) => (m.status === "deleted" ? 1 : 0);
     const list = [...D.models].sort((a, b) => (gone(a) - gone(b)) || (a.verified - b.verified) || a.name.localeCompare(b.name));
     return `<header class="head"><h1>المودلز</h1><span class="sub">${D.models.filter((m) => m.status !== "deleted").length} حساب${D.models.some((m) => m.status === "deleted") ? ` · ${D.models.filter((m) => m.status === "deleted").length} محذوف` : ""}</span></header>
-      <section class="card" style="padding:0"><div class="table-box"><table><thead><tr><th>المودل</th><th>النوع</th><th>الساعة / نصف يوم / يوم</th><th>الجلسات</th><th>التقييم</th><th>الجوال</th><th>IBAN</th><th>الحالة</th><th></th></tr></thead><tbody>
+      <section class="card" style="padding:0"><div class="table-box"><table><thead><tr><th>المودل</th><th>المدينة</th><th>النوع</th><th>الساعة / نصف يوم / يوم</th><th>الجلسات</th><th>التقييم</th><th>الجوال</th><th>IBAN</th><th>الحالة</th><th></th></tr></thead><tbody>
         ${list.map((m) => { const pv = D.priv[m.id] || {}; const photo = m.photos?.[0]; return `<tr><td><div style="display:flex;align-items:center;gap:10px">${photo && /^https?:/.test(photo) ? `<img class="photo" src="${esc(photo)}" alt="">` : `<span class="photo"></span>`}<span><b>${esc(m.name)}</b><br><small class="note">${esc(m.bio).slice(0, 60)}</small></span></div></td>
+          <td>${m.city ? esc(CITY[m.city] || m.city) : "-"}${m.cities?.length ? `<br><small class="note">+ ${m.cities.map((c) => esc(CITY[c] || c)).join("، ")}</small>` : ""}</td>
           <td>${KIND[m.kind] || ""}${m.age ? ` · ${m.age}` : ""}</td><td>${n(m.hourly)} / ${n(m.half_day)} / ${n(m.full_day)}</td><td>${m.completed}</td><td>${m.rating_count ? `${m.rating} (${m.rating_count})` : "-"}</td>
           <td class="ltr">${esc(pv.phone || "")}</td><td class="ltr">${esc(pv.iban || "")}</td>
           <td>${m.status === "deleted" ? '<span class="pill s-sample">حذف حسابه</span>' : m.status === "suspended" ? '<span class="pill s-cancelled">موقوف</span>' : m.verified ? '<span class="pill s-confirmed">موثّق</span>' : '<span class="pill s-pending">بانتظار التوثيق</span>'}</td>
